@@ -43,7 +43,11 @@ jobs:
             INSTALL_MOD_PATH="$RUNNER_TEMP/out/mods" INSTALL_MOD_STRIP=1 modules_install
 
       - name: Make the boot image
-        run: sh .github/fajita/build-boot.sh "$RUNNER_TEMP/out" dist
+        run: |
+          mkdir -p dist
+          printf '%s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "commit $GITHUB_SHA ($GITHUB_REF_NAME)" \
+            "built by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > dist/SOURCE
+          sh .github/fajita/build-boot.sh "$RUNNER_TEMP/out" dist
 
       - uses: actions/upload-artifact@v4
         with:

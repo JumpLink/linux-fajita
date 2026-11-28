@@ -10,6 +10,8 @@ them; a push to `op6t-release` (or a run by hand) only uploads them as an artifa
 | `addmods.py` | the modules the initramfs gets beyond its own list: storage, USB, power, clocks, with their dependencies |
 | `newc.py` | the initramfs archive, without root: it takes the device nodes from VibeOS's own initramfs |
 
+The workflow also writes `SOURCE` (repository, commit, run), which `nura-to-vibeos --kernel` carries into the device zip.
+
 The boot image's initramfs is the one of VibeOS 0.1.3's boot image for the 6T, downloaded from vibeos.top and checked
 against its sha256, with its modules replaced by this kernel's. The modules are signed with a key the build makes and
 throws away, so modules of one build do not load into another's kernel: install both from the same release.
