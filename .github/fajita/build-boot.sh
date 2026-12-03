@@ -3,13 +3,14 @@
 # under OUT/mods), written to DIST: a fastboot-bootable boot image, the kernel and devicetree, the modules, the
 # configuration and SHA256SUMS.
 #
-# The boot image's initramfs is the one of VibeOS 0.1.3's boot image for the OnePlus 6T, downloaded from vibeos.top and
-# checked against its sha256, with its modules replaced by this kernel's: the ones it had, plus storage, USB, power and
-# clocks with their dependencies (addmods.py).
+# The boot image's initramfs is the one of VibeOS 0.1.3's boot image for the OnePlus 6T, checked against its sha256. It
+# is downloaded from this repository's `vibeos-0.1.3-base` release, because vibeos.top no longer serves per-device boot
+# images. Its modules are replaced by this kernel's: the ones it had, plus storage, USB, power and clocks with their
+# dependencies (addmods.py).
 set -eu
 O=$(cd "$1" && pwd) DIST=$2
 H=$(cd "$(dirname "$0")" && pwd)
-BASE_URL=https://vibeos.top/images/0.1.3/oneplus-6t/vibeos-device-oneplus-6t-0.1.3-boot.img
+BASE_URL=https://github.com/JumpLink/linux-fajita/releases/download/vibeos-0.1.3-base/vibeos-device-oneplus-6t-0.1.3-boot.img
 BASE_SHA=fc6d307732badf2efbca7c77d3ee6b5cfdc811ce445f66b3b9902e6ed563bc3e
 # 0.1.3's own command line starts Plymouth, which this kernel's first boots did not get past; the console and
 # systemd's status take its place. fw_devlink.sync_state=timeout lets the regulators and clocks that no driver claims
